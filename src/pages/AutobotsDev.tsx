@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Rocket, Wrench, Lightbulb, Target, ArrowRight, ExternalLink, Code2, Smartphone, BarChart3, Bot, Palette, Database, ShieldCheck, HeartHandshake } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
+import PageMeta from "@/components/PageMeta";
 
 const services = [
   { icon: Code2, title: "Custom Web Development", desc: "Building scalable, responsive, and high-performance web applications tailored to business needs." },
@@ -45,6 +47,7 @@ const featuredProducts = [
 
 const AutobotsDev = () => (
   <div className="pt-16">
+    <PageMeta title="AutoBots Dev" description="AutoBots Dev is a Botswana technology venture building practical software, analytics and digital products." path="/autobots" />
     {/* Hero */}
     <section className="section-container py-16 md:py-24 border-b border-border">
       <motion.div
@@ -57,10 +60,10 @@ const AutobotsDev = () => (
           Technology & Digital Transformation Company
         </span>
         <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-light tracking-wide leading-tight">
-          Autobots Dev <span className="gradient-text">(Pty) Ltd.</span>
+          AutoBots Dev <span className="gradient-text">(Pty) Ltd.</span>
         </h1>
         <p className="text-xl text-muted-foreground font-light mt-4 leading-relaxed">
-          Building modern digital solutions for businesses, entrepreneurs, and consumers in Botswana. Specializing in software development, data analytics, web & mobile applications, UI/UX design, and digital transformation.
+          A Botswana technology venture developing practical digital solutions for businesses and communities. Our work spans software, analytics, web and mobile applications, and workflow improvement.
         </p>
         <div className="flex flex-wrap gap-4 mt-6">
           <a
@@ -77,6 +80,11 @@ const AutobotsDev = () => (
           </a>
         </div>
       </motion.div>
+    </section>
+
+    <section className="section-container autobots-intro section-rule">
+      <div><span className="eyebrow">Company overview</span><h2>Understand the need.<br /><span className="gradient-text">Build for the people using it.</span></h2></div>
+      <div><p className="body-lede">AutoBots Dev brings product thinking and technical delivery together to create useful digital tools. The projects below represent team and venture work; individual responsibilities vary by project.</p><Link to="/contact" className="text-link">Discuss a project <ArrowRight size={15} /></Link></div>
     </section>
 
     {/* Services */}

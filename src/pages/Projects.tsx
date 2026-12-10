@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Play, Layers, BarChart3, Database } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import SectionHeading from "@/components/SectionHeading";
+import PageMeta from "@/components/PageMeta";
 import teamImage from "@/assets/loago-team.jpeg";
 import hackathonImage from "@/assets/loago-hackathon.jpeg";
 
@@ -152,8 +155,34 @@ const analyticsProjects = [
   },
 ];
 
-const Projects = () => (
+const filters = ["All projects", "Business intelligence", "Software development", "Automation & digital", "Academic & research"] as const;
+type ProjectFilter = typeof filters[number];
+
+const categoryById: Record<string, ProjectFilter[]> = {
+  "property-lynk": ["Software development"], lynk: ["Software development"], "autobots-crm": ["Software development", "Automation & digital"],
+  krh27: ["Software development", "Automation & digital"], easyorder: ["Software development", "Automation & digital"],
+  "naledi-platform": ["Software development"], "rantao-attorneys": ["Software development"], "bofwa-website": ["Software development"],
+  "autobots-botsogo": ["Software development", "Automation & digital", "Academic & research"],
+  "fnb-banking": ["Business intelligence"], "world-data-2023": ["Business intelligence", "Academic & research"],
+  "walmart-sales-prediction": ["Business intelligence", "Academic & research"],
+};
+
+const Projects = () => {
+  const [filter, setFilter] = useState<ProjectFilter>("All projects");
+  const { hash } = useLocation();
+  const matches = (id: string) => filter === "All projects" || categoryById[id]?.includes(filter);
+  const filteredSoftware = autobotsProjects.filter((project) => matches(project.id));
+  const filteredAnalytics = analyticsProjects.filter((project) => matches(project.id));
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = window.setTimeout(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: "smooth" }), 0);
+    return () => window.clearTimeout(id);
+  }, [hash]);
+
+  return (
   <div className="pt-16">
+    <PageMeta title="Projects" description="Explore Loago Junior Rantao’s business intelligence work, software products and digital innovation projects." path="/projects" />
     {/* Header */}
     <section className="section-container py-16 md:py-24 border-b border-border">
       <motion.div
@@ -162,20 +191,26 @@ const Projects = () => (
         transition={{ duration: 0.6 }}
         className="text-center max-w-3xl mx-auto"
       >
-        <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-light tracking-wide">
-          Projects & Portfolio
-        </h1>
+        <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-light tracking-wide">Selected work, <span className="gradient-text">in context.</span></h1>
         <p className="text-lg text-muted-foreground font-light tracking-wide mt-4">
-          Software applications, technology ventures at Autobots Dev, and Business Intelligence & Data Analytics projects.
+          Analytics, software products and digital solutions. Each project is labelled by its current status and described from the available project information.
         </p>
       </motion.div>
     </section>
 
+    <section className="section-container project-filter-wrap" aria-label="Filter projects">
+      <div className="project-filters" role="group" aria-label="Project categories">
+        {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item} className={`filter-button ${filter === item ? "is-active" : ""}`} onClick={() => setFilter(item)}>{item}</button>)}
+      </div>
+      <p className="filter-count" aria-live="polite">Showing {filteredSoftware.length + filteredAnalytics.length} projects</p>
+    </section>
+
     {/* Section 1: Autobots Dev Software Projects */}
+    {filteredSoftware.length > 0 && <>
     <section className="section-container py-16">
-      <SectionHeading label="Software & Products" title="Autobots Dev (Pty) Ltd. Projects" description="Custom web apps, mobile solutions, CRM tools, and enterprise redevelopments built by Autobots Dev." />
+      <SectionHeading label="Software & Products" title="Digital products and client work" description="Products and project work associated with AutoBots Dev. Status labels reflect the information currently provided for the portfolio." />
       <div className="space-y-12">
-        {autobotsProjects.map((p, i) => (
+        {filteredSoftware.map((p, i) => (
           <motion.div
             key={p.id}
             id={p.id}
@@ -269,12 +304,14 @@ const Projects = () => (
         ))}
       </div>
     </section>
+    </>}
 
     {/* Section 2: Data Analytics & Business Intelligence Projects */}
+    {filteredAnalytics.length > 0 && <>
     <section className="section-container py-16 border-t border-border">
       <SectionHeading label="Business Intelligence & Analytics" title="Data Analytics Projects" description="Power BI dashboards, SQL data engineering, financial analytics at FNB Botswana, and predictive models." />
       <div className="space-y-12">
-        {analyticsProjects.map((p, i) => (
+        {filteredAnalytics.map((p, i) => (
           <motion.div
             key={p.id}
             id={p.id}
@@ -329,7 +366,9 @@ const Projects = () => (
         ))}
       </div>
     </section>
+    </>}
   </div>
-);
+  );
+};
 
 export default Projects;

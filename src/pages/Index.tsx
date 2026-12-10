@@ -1,166 +1,85 @@
 import { motion } from "framer-motion";
+import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, BriefcaseBusiness, GraduationCap, Layers3 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BarChart3, Brain, Code, Database, Download, Award, ShieldCheck, TrendingUp, Layers } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
-import ProjectCard from "@/components/ProjectCard";
-import SectionHeading from "@/components/SectionHeading";
+import PageMeta from "@/components/PageMeta";
 
-const coreSkills = [
-  "Power BI",
-  "SQL & T-SQL",
-  "DAX",
-  "Power Query",
-  "Data Modeling (Star/Snowflake)",
-  "ETL Concepts",
-  "Data Reconciliation & Governance",
-  "Banking Analytics",
-  "Python",
-  "React.js",
-  "TypeScript",
-  "Excel (Advanced)"
+const highlights = [
+  { icon: GraduationCap, label: "BSc (Hons) Business Intelligence & Data Analytics", value: "First Class Honours" },
+  { icon: BriefcaseBusiness, label: "Transactional Banking Analytics", value: "FNB Botswana" },
+  { icon: Layers3, label: "Digital products and software", value: "Co-founder, AutoBots Dev" },
 ];
 
-const achievements = [
-  { icon: BarChart3, value: "5+ Power BI Dashboards", label: "Used by 15+ stakeholders across transactional banking" },
-  { icon: TrendingUp, value: "70% Time Saved", label: "Automated 3 major monthly reporting workflows at FNB" },
-  { icon: ShieldCheck, value: "99% Data Accuracy", label: "Resolved cash deposit reconciliation & reporting issues" },
-  { icon: Award, value: "First Class Honours", label: "BSc (Hons) Business Intelligence & Data Analytics" }
+const featured = [
+  { title: "FNB Banking Analytics", category: "Business intelligence", status: "Professional experience", description: "Power BI reporting, SQL data work and reconciliation across transactional banking use cases.", tools: "Power BI · SQL · DAX", link: "/projects#fnb-banking" },
+  { title: "Property Lynk", category: "Software product", status: "Available on Google Play", description: "A property management platform for landlords, tenants, managers and agents.", tools: "React Native · React · TypeScript", link: "/projects#property-lynk" },
+  { title: "Botsogo", category: "Product innovation", status: "BDIH hackathon · Top 4", description: "A team-built healthcare concept for patient access, triage and clinic load monitoring.", tools: "Product design · AI concept · Analytics", link: "/projects#autobots-botsogo" },
 ];
 
-const projects = [
-  { title: "Autobots Dev (Pty) Ltd.", tagline: "Technology & digital transformation company building modern software and analytics in Botswana", tools: ["Software Dev", "BI & Analytics", "UI/UX"], link: "/autobots" },
-  { title: "Property Lynk", tagline: "Finished property management platform for landlords, tenants, & agents (Live on Play Store)", tools: ["Mobile App", "Web App", "Property Tech"], link: "/projects#property-lynk" },
-  { title: "FNB Banking Analytics", tagline: "Power BI dashboards for POS, eCommerce, cash deposits, customer profitability & FX analysis", tools: ["Power BI", "SQL", "DAX", "Data Modeling"], link: "/projects#fnb-banking" },
-  { title: "World Data 2023 & Walmart Sales Prediction", tagline: "Interactive trend dashboards and predictive modeling projects", tools: ["Python", "Power BI", "SQL", "Predictive Modeling"], link: "/projects#analytics-projects" },
-];
-
-const Index = () => {
-  return (
-  <div className="pt-16">
-    {/* Hero */}
-    <section className="section-container py-16 md:py-24">
-      <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <span className="text-xs font-light text-primary uppercase tracking-[0.2em]">Gaborone, Botswana</span>
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-light tracking-wide mt-4 leading-[1.15]">
-            Turning Data into{" "}
-            <span className="gradient-text">Insights</span>.{" "}
-            Building Solutions That{" "}
-            <span className="gradient-text">Matter</span>.
-          </h1>
-          <p className="text-muted-foreground mt-6 text-lg font-light leading-relaxed">
-            First Class Honours BI & Data Analytics Graduate · Founder at Autobots Dev (Pty) Ltd. · Business Intelligence Analyst & Software Developer
-          </p>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground text-sm font-light tracking-wide hover:opacity-90 transition-opacity"
-            >
-              View Projects <ArrowRight size={16} />
-            </Link>
-            <Link
-              to="/autobots"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-border text-sm font-light tracking-wide text-foreground hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-colors"
-            >
-              Explore Autobots Dev
-            </Link>
-          </div>
-          <div className="flex flex-wrap gap-3 mt-4">
-            <a
-              href="/cv/Loago_Junior_Rantao_CV.pdf"
-              download="Loago_Junior_Rantao_CV.pdf"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border border-border text-sm font-light tracking-wide text-foreground hover:border-primary/30 hover:text-primary transition-colors"
-            >
-              <Download size={14} /> Download CV
-            </a>
-          </div>
-        </motion.div>
-
-        <div>
-          <HeroSlider />
+const Index = () => (
+  <div className="home-page pt-16">
+    <PageMeta title="Business Intelligence, Data Analytics & Technology" description="Loago Junior Rantao is a First Class Honours Business Intelligence and Data Analytics graduate, technology entrepreneur and AutoBots Dev co-founder." path="/" />
+    <section className="section-container home-hero">
+      <motion.div className="home-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+        <span className="eyebrow">Business intelligence · Software · Product thinking</span>
+        <h1>I turn data into <span className="gradient-text">decisions</span> and ideas into <span className="gradient-text">products.</span></h1>
+        <p className="home-hero__lede">First Class Honours graduate in Business Intelligence and Data Analytics, technology entrepreneur and Co-Founder of AutoBots Dev. I combine analytical thinking and software development to solve practical business problems.</p>
+        <div className="hero-actions">
+          <Link to="/projects" className="button button--primary">Explore my work <ArrowRight size={16} /></Link>
+          <Link to="/contact" className="button button--quiet">Let’s connect <ArrowUpRight size={16} /></Link>
         </div>
-      </div>
-    </section>
-
-    {/* Key Achievements Grid */}
-    <section className="section-container py-12 border-t border-border bg-secondary/20">
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {achievements.map((item, i) => (
-          <motion.div
-            key={item.value}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="p-5 border border-border rounded-sm bg-background"
-          >
-            <item.icon size={20} className="text-primary mb-2" />
-            <h3 className="font-heading text-lg font-light tracking-wide">{item.value}</h3>
-            <p className="text-muted-foreground text-xs font-light mt-1 leading-relaxed">{item.label}</p>
-          </motion.div>
-        ))}
-      </div>
-    </section>
-
-    {/* Skills */}
-    <section className="section-container py-16 border-t border-border">
-      <SectionHeading label="Technical & Domain Expertise" title="Core Competencies & Tools" />
-      <div className="p-6 border border-border rounded-sm">
-        <div className="flex items-center gap-2 mb-4">
-          <Database size={18} className="text-primary" />
-          <h3 className="font-heading font-light text-lg tracking-wide">Data, Analytics & Development Stack</h3>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {coreSkills.map((s) => (
-            <span key={s} className="skill-badge-accent">{s}</span>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* Featured Projects */}
-    <section className="section-container py-16 border-t border-border">
-      <SectionHeading label="Portfolio Highlights" title="Featured Work" description="A selection of business intelligence, data analytics, web & mobile software development." />
-      <div className="grid sm:grid-cols-2 gap-4">
-        {projects.map((p, i) => (
-          <ProjectCard key={p.title} {...p} index={i} />
-        ))}
-      </div>
-    </section>
-
-    {/* About Preview */}
-    <section className="section-container py-16 border-t border-border">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            { icon: BarChart3, title: "Banking & BI Analytics", desc: "Proven track record at FNB Botswana in Power BI dashboard development, SQL extraction, FX analysis, and reporting automation." },
-            { icon: Layers, title: "Autobots Dev (Pty) Ltd.", desc: "Founder leading custom software development, mobile apps, database design, and UI/UX solutions in Botswana." },
-            { icon: Code, title: "Full-Stack Software Dev", desc: "Building practical web and mobile applications using React, TypeScript, Python, and modern backend systems." },
-          ].map((item, i) => (
-            <div key={i} className="text-center md:text-left">
-              <item.icon size={22} className="text-primary mx-auto md:mx-0 mb-3" />
-              <h3 className="font-heading font-light text-lg tracking-wide mb-2">{item.title}</h3>
-              <p className="text-muted-foreground text-sm font-light leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 text-center md:text-left">
-          <Link to="/about" className="inline-flex items-center gap-2 text-sm font-light tracking-wide text-foreground hover:text-muted-foreground transition-colors group">
-            Learn more about my experience & background <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
+        <a className="hero-scroll" href="#highlights"><ArrowDown size={14} /> Gaborone, Botswana</a>
+      </motion.div>
+      <motion.div className="home-hero__visual" initial={{ opacity: 0, scale: .98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, delay: .12 }}>
+        <div className="hero-photo-frame"><HeroSlider /></div>
+        <div className="hero-note"><span className="hero-note__mark">LR</span><div><strong>Analytics to action</strong><span>Building useful digital solutions</span></div></div>
       </motion.div>
     </section>
+
+    <section id="highlights" className="section-container highlight-strip" aria-label="Professional highlights">
+      {highlights.map(({ icon: Icon, label, value }, index) => (
+        <motion.div key={value} className="highlight-item" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .08 }}>
+          <Icon size={19} strokeWidth={1.7} />
+          <div><strong>{value}</strong><span>{label}</span></div>
+        </motion.div>
+      ))}
+    </section>
+
+    <section className="section-container section-block section-rule">
+      <div className="section-intro-grid">
+        <div><span className="eyebrow">A practical mix</span><h2>Business context, analytical thinking, technical delivery.</h2></div>
+        <div><p className="body-lede">My work sits between understanding a business question and building a useful answer—through clear reporting, reliable data and thoughtful digital products.</p><Link to="/about" className="text-link">More about me <ArrowRight size={15} /></Link></div>
+      </div>
+      <div className="practice-grid">
+        <article><span className="practice-index">01</span><BarChart3 /><h3>Make data useful</h3><p>Turn operational data into dashboards, analysis and reporting that help teams see what is happening.</p></article>
+        <article><span className="practice-index">02</span><Layers3 /><h3>Build practical products</h3><p>Work across requirements, databases and software to shape products around real user needs.</p></article>
+        <article><span className="practice-index">03</span><BriefcaseBusiness /><h3>Understand the business</h3><p>Bring stakeholder context and process awareness into analytics and technology decisions.</p></article>
+      </div>
+    </section>
+
+    <section className="section-container section-block section-rule">
+      <div className="section-heading-row"><div><span className="eyebrow">Selected work</span><h2>Projects with a purpose.</h2><p className="body-copy">A selection of analytics work, digital products and innovation projects.</p></div><Link to="/projects" className="text-link">All projects <ArrowRight size={15} /></Link></div>
+      <div className="featured-grid">
+        {featured.map((project, i) => <motion.article key={project.title} className="featured-card" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .08 }}>
+          <div className="featured-card__top"><span className="eyebrow">{project.category}</span><span className="status-label">{project.status}</span></div>
+          <h3>{project.title}</h3><p>{project.description}</p><span className="tech-line">{project.tools}</span>
+          <Link to={project.link} aria-label={`Read about ${project.title}`} className="featured-card__link">View case study <ArrowUpRight size={16} /></Link>
+        </motion.article>)}
+      </div>
+    </section>
+
+    <section className="section-container section-block section-rule">
+      <div className="section-heading-row"><div><span className="eyebrow">Experience</span><h2>From banking analytics to building products.</h2></div><Link to="/experience" className="text-link">View experience <ArrowRight size={15} /></Link></div>
+      <div className="experience-preview">
+        <div><span className="timeline-dot" /><span className="eyebrow">2025 · FNB Botswana</span><h3>Graduate Data Analyst Intern · Transaction Banking</h3><p>Worked on dashboard development, SQL-based data preparation, transactional reporting and reconciliation.</p></div>
+        <div><span className="timeline-dot" /><span className="eyebrow">Present · AutoBots Dev</span><h3>Co-founder · Product and technology</h3><p>Contributing to digital products and software projects, from business requirements through implementation.</p></div>
+      </div>
+    </section>
+
+    <section className="section-container home-cta-wrap">
+      <div className="home-cta"><span className="eyebrow">Work together</span><h2>Have a project, opportunity or idea in mind?</h2><p>Let’s talk about how data, software or a thoughtful digital product could help.</p><Link to="/contact" className="button button--light">Start a conversation <ArrowRight size={16} /></Link></div>
+    </section>
   </div>
-  );
-};
+);
 
 export default Index;
