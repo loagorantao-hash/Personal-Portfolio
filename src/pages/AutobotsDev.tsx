@@ -49,7 +49,7 @@ const AutobotsDev = () => (
   <div className="pt-16">
     <PageMeta title="AutoBots Dev" description="AutoBots Dev is a Botswana technology venture building practical software, analytics and digital products." path="/autobots" />
     {/* Hero */}
-    <section className="section-container py-16 md:py-24 border-b border-border">
+    <section className="section-container py-16 md:py-24 border-b border-border" data-nav-hero>
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

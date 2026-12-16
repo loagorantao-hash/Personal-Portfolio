@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -11,26 +11,47 @@ const links = [
   { to: "/contact", label: "Contact" },
 ];
 
+type NavigationPhase = "top" | "hero" | "after";
+
 const Navbar = () => {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > 24);
   const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<NavigationPhase>("top");
 
   useEffect(() => {
-    let rafId = 0;
-    let floating = window.scrollY > 24;
-    const checkScroll = () => {
-      const y = window.scrollY;
-      if (!floating && y > 24) { floating = true; setScrolled(true); }
-      else if (floating && y < 8) { floating = false; setScrolled(false); }
+    setPhase("top");
+    let raf = 0;
+
+    const check = () => {
+      raf = 0;
+      const hero = document.querySelector<HTMLElement>("[data-nav-hero]");
+      if (window.scrollY <= 10) {
+        setPhase("top");
+      } else if (!hero) {
+        setPhase("after");
+      } else {
+        setPhase(hero.getBoundingClientRect().bottom <= 0 ? "after" : "hero");
+      }
     };
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(checkScroll);
+
+    const scheduleCheck = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(check);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { cancelAnimationFrame(rafId); window.removeEventListener("scroll", onScroll); };
-  }, []);
+
+    scheduleCheck();
+    window.addEventListener("scroll", scheduleCheck, { passive: true });
+    window.addEventListener("resize", scheduleCheck);
+    const observer = new ResizeObserver(scheduleCheck);
+    observer.observe(document.body);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleCheck);
+      window.removeEventListener("resize", scheduleCheck);
+      observer.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -42,45 +63,44 @@ const Navbar = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const active = (to: string) => to === "/autobots"
-    ? pathname === "/autobots" || pathname === "/rantaox"
-    : to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
+  const hidden = phase === "hero" && !open;
+  const pill = phase === "after" || open;
 
   return (
-    <header className={`site-header ${scrolled ? "site-header--floating" : ""}`}>
-      <nav aria-label="Main navigation" className="site-header__nav section-container">
-        <Link to="/" className="site-logo" aria-label="Loago Rantao home">
-          Loago<span>.</span>
-        </Link>
+    <header className={`site-header ${hidden ? "site-header--hidden" : ""} ${pill ? "site-header--pill" : "site-header--top"}`}>
+      <div className="site-header__surface">
+        <nav aria-label="Main navigation" className="site-header__nav">
+          <Link to="/" className="site-logo" aria-label="Loago Rantao home">Loago<span>.</span></Link>
 
-        <ul className="desktop-nav">
+          <ul className="desktop-nav">
+            {links.map(({ to, label }) => (
+              <li key={to}><NavLink to={to} end={to === "/"}>{label}</NavLink></li>
+            ))}
+          </ul>
+
+          <div className="site-header__actions">
+            <Link className="header-cta" to="/contact">Let’s connect</Link>
+            <button
+              className="menu-toggle"
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </nav>
+
+        <div id="mobile-menu" className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
           {links.map(({ to, label }) => (
-            <li key={to}><Link to={to} aria-current={active(to) ? "page" : undefined}>{label}</Link></li>
+            <NavLink key={to} to={to} end={to === "/"} tabIndex={open ? 0 : -1}>
+              {label}
+            </NavLink>
           ))}
-        </ul>
-
-        <div className="site-header__actions">
-          <Link className="header-cta" to="/contact">Let’s connect</Link>
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <Link className="mobile-menu__cta" to="/contact" tabIndex={open ? 0 : -1}>Let’s connect</Link>
         </div>
-      </nav>
-
-      <div id="mobile-menu" className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
-        {links.map(({ to, label }) => (
-          <Link key={to} to={to} aria-current={active(to) ? "page" : undefined} tabIndex={open ? 0 : -1}>
-            {label}
-          </Link>
-        ))}
-        <Link className="mobile-menu__cta" to="/contact" tabIndex={open ? 0 : -1}>Start a conversation</Link>
       </div>
     </header>
   );

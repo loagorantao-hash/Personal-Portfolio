@@ -19,7 +19,7 @@ const featured = [
 const Index = () => (
   <div className="home-page pt-16">
     <PageMeta title="Business Intelligence, Data Analytics & Technology" description="Loago Junior Rantao is a First Class Honours Business Intelligence and Data Analytics graduate, technology entrepreneur and AutoBots Dev co-founder." path="/" />
-    <section className="section-container home-hero">
+    <section className="section-container home-hero" data-nav-hero>
       <motion.div className="home-hero__copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
         <span className="eyebrow">Business intelligence · Software · Product thinking</span>
         <h1>I turn data into <span className="gradient-text">decisions</span> and ideas into <span className="gradient-text">products.</span></h1>

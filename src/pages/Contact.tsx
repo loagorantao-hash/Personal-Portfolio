@@ -12,7 +12,7 @@ const contacts = [
 const Contact = () => (
   <div className="page-shell">
     <PageMeta title="Contact" description="Contact Loago Junior Rantao about business intelligence roles, software projects and AutoBots Dev partnerships." path="/contact" />
-    <section className="section-container page-hero"><span className="eyebrow">Contact</span><h1>Have a project, opportunity<br />or idea in mind?</h1><p>I’m open to conversations about business intelligence and analytics roles, digital products, software projects and partnerships in Botswana.</p></section>
+    <section className="section-container page-hero" data-nav-hero><span className="eyebrow">Contact</span><h1>Have a project, opportunity<br />or idea in mind?</h1><p>I’m open to conversations about business intelligence and analytics roles, digital products, software projects and partnerships in Botswana.</p></section>
     <section className="section-container contact-layout">
       <div className="contact-links">
         {contacts.map(({ icon: Icon, label, value, href }, index) => <motion.a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined} className="contact-card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .06 }}>

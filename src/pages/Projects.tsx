@@ -184,7 +184,7 @@ const Projects = () => {
   <div className="pt-16">
     <PageMeta title="Projects" description="Explore Loago Junior Rantao’s business intelligence work, software products and digital innovation projects." path="/projects" />
     {/* Header */}
-    <section className="section-container py-16 md:py-24 border-b border-border">
+    <section className="section-container py-16 md:py-24 border-b border-border" data-nav-hero>
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

@@ -8,7 +8,7 @@ import casualImage from "@/assets/loago-casual.jpeg";
 const About = () => (
   <div className="page-shell">
     <PageMeta title="About" description="Meet Loago Junior Rantao: a Business Intelligence and Data Analytics graduate, technology entrepreneur and AutoBots Dev co-founder." path="/about" />
-    <section className="section-container page-hero"><span className="eyebrow">About</span><h1>Curious about the problem.<br /><span className="gradient-text">Focused on what works.</span></h1><p>I work across analytics, software and product development, with a practical interest in how technology can improve the way businesses operate.</p></section>
+    <section className="section-container page-hero" data-nav-hero><span className="eyebrow">About</span><h1>Curious about the problem.<br /><span className="gradient-text">Focused on what works.</span></h1><p>I work across analytics, software and product development, with a practical interest in how technology can improve the way businesses operate.</p></section>
 
     <section className="section-container about-intro">
       <motion.div className="about-images" initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>

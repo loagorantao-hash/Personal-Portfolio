@@ -31,7 +31,7 @@ const roles = [
 const Experience = () => (
   <div className="page-shell">
     <PageMeta title="Experience" description="Professional experience in transactional banking analytics, reporting and product development." path="/experience" />
-    <section className="section-container page-hero"><span className="eyebrow">Experience</span><h1>Work shaped by <span className="gradient-text">real problems.</span></h1><p>My professional path brings together business intelligence, banking operations and product development.</p></section>
+    <section className="section-container page-hero" data-nav-hero><span className="eyebrow">Experience</span><h1>Work shaped by <span className="gradient-text">real problems.</span></h1><p>My professional path brings together business intelligence, banking operations and product development.</p></section>
     <section className="section-container section-block section-rule">
       <SectionHeading label="Professional journey" title="Roles and contribution" description="A summary of experience across banking and technology entrepreneurship." />
       <div className="timeline-list">
